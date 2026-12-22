@@ -110,9 +110,18 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
         })()}
       </div>
       <div class="mt-12 pt-8 border-t border-border flex items-center justify-between">
-        <span class="text-sm text-text-muted" data-i18n="share">Share this review:</span>
-        <button id="backToTop" class="gold-btn px-4 py-2 text-sm hidden" aria-label="Back to top">&#8593; Back to top</button>
-      </div>
-    </div>
-  </div>
-</BaseLayout>
+        
+        <!-- EVIQO Promo Banner (English) -->
+        <div class="mt-12 rounded-2xl p-8 lg:p-10 text-center hidden" data-lang-content="en" style="background: linear-gradient(135deg, #C9A962 0%, #E8D5B0 100%);">
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <span class="font-serif text-3xl font-bold text-[#1A1A1A] tracking-wide">EVIQO</span>
+            <span class="text-xs font-medium bg-[#1A1A1A] text-[#E8D5B0] px-2.5 py-1 rounded-full">Exclusive Offer</span>
+          </div>
+          <h3 class="font-serif text-2xl font-bold text-[#1A1A1A] mb-3">EVIQO Limited-Time Offer</h3>
+          <p class="text-[#1A1A1A]/80 mb-6 max-w-xl mx-auto leading-relaxed">Claim your exclusive EVIQO discount. Limited-time bonus on curated deals, offer may end at any time.</p>
+          <a href="https://eviqo.io/?im_ref=SLUXU9XYbxyZTjN19H0t1VNEUkrW6Zw2GxHrRY0&sharedid=&irpid=5760192&irgwc=1&afsrc=1" target="_blank" rel="sponsored" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-[#C9A962] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5" style="background: #1A1A1A;">
+            Claim EVIQO Offer Now
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="translate-x-0.5"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+          <p class="text-xs text-[#1A1A1A]/50 mt-4">Sponsored link. We may earn a commission from your purchase.</p>
+        </div>
