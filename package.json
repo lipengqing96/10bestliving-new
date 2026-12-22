@@ -16,7 +16,9 @@
     "astro": "^4.15.0",
     "autoprefixer": "^10.6.2",
     "lucide-react": "^1.64.0",
-    "postcss": "^8.5.32"
+    "mammoth": "^1.13.0",
+    "postcss": "^8.5.32",
+    "typescript": "^7.0.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -1,4 +1,4 @@
-<header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+﻿<header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
   <nav class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
@@ -8,23 +8,15 @@
 
       <!-- Desktop Nav -->
       <div class="hidden md:flex items-center gap-6 lg:gap-8">
-        <a href="/" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200" data-i18n="nav_home">首頁</a>
-        <a href="/blog" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200" data-i18n="nav_blog">評測文章</a>
-        <a href="/about" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200" data-i18n="nav_about">關於我們</a>
-        <a href="/contact" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200" data-i18n="nav_contact">聯絡我們</a>
-
-        <!-- Language Switcher -->
-        <div class="lang-switcher flex items-center gap-1 ml-2 pl-2" style="border-left:1px solid #E8E4DD;padding-left:0.75rem;margin-left:0.25rem">
-          <button data-lang-btn data-lang="zh-TW" class="lang-btn px-2 py-1 rounded text-xs font-medium transition-all duration-200 bg-gold text-dark" aria-label="繁體中文">繁</button>
-          <span class="text-text-silent text-xs">/</span>
-          <button data-lang-btn data-lang="en" class="lang-btn px-2 py-1 rounded text-xs font-medium transition-all duration-200 text-text-muted hover:text-primary" aria-label="Switch to English">EN</button>
-        </div>
-
-        <a href="/blog" class="gold-btn px-5 py-2.5 rounded-lg text-sm" data-i18n="nav_browse">瀏覽評測</a>
+        <a href="/" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200">Home</a>
+        <a href="/blog" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200">Reviews</a>
+        <a href="/about" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200">About</a>
+        <a href="/contact" class="text-sm font-medium text-primary hover:text-gold transition-colors duration-200">Contact</a>
+        <a href="/blog" class="gold-btn px-5 py-2.5 rounded-lg text-sm">Browse Reviews</a>
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-cream-dark transition-colors" aria-label="開啟選單">
+      <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-cream-dark transition-colors" aria-label="Open menu">
         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
       </button>
     </div>
@@ -33,22 +25,15 @@
 
 <!-- Mobile Menu Overlay -->
 <div id="mobile-menu" class="fixed inset-0 z-50 bg-dark/95 backdrop-blur-xl flex flex-col items-center justify-center gap-6 opacity-0 pointer-events-none transition-all duration-300">
-  <button id="mobile-menu-close" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors" aria-label="關閉選單">
+  <button id="mobile-menu-close" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors" aria-label="Close menu">
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
   </button>
-  <a href="/" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors" data-i18n="nav_home">首頁</a>
-    <a href="/blog" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors" data-i18n="nav_blog">評測文章</a>
-  <a href="/about" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors" data-i18n="nav_about">關於我們</a>
-  <a href="/contact" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors" data-i18n="nav_contact">聯絡我們</a>
+  <a href="/" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors">Home</a>
+  <a href="/blog" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors">Reviews</a>
+  <a href="/about" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors">About</a>
+  <a href="/contact" class="mobile-nav-link text-xl font-serif text-white hover:text-gold transition-colors">Contact</a>
 
-  <!-- Mobile Lang Switcher -->
-  <div class="flex items-center gap-2 mt-4" style="border:1px solid rgba(201,169,98,0.3);border-radius:8px;padding:6px 12px">
-    <button data-lang-btn data-lang="zh-TW" class="mobile-lang-btn px-3 py-1.5 rounded text-sm font-medium transition-all duration-200 bg-gold text-dark" aria-label="繁體中文">繁體</button>
-    <span class="text-gray-400 text-sm">/</span>
-    <button data-lang-btn data-lang="en" class="mobile-lang-btn px-3 py-1.5 rounded text-sm font-medium transition-all duration-200 text-gray-300 hover:text-white" aria-label="English">EN</button>
-  </div>
-
-  <a href="/blog" class="mt-4 gold-btn px-8 py-3 rounded-lg text-base" data-i18n="nav_browse">瀏覽評測</a>
+  <a href="/blog" class="mt-4 gold-btn px-8 py-3 rounded-lg text-base">Browse Reviews</a>
 </div>
 
 <script>
@@ -58,15 +43,12 @@
   const closeBtn = document.getElementById('mobile-menu-close');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
-  let lastScroll = 0;
   window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-    if (currentScroll > 60) {
+    if (window.scrollY > 60) {
       header.classList.add('bg-cream/90', 'backdrop-blur-md', 'shadow-sm');
     } else {
       header.classList.remove('bg-cream/90', 'backdrop-blur-md', 'shadow-sm');
     }
-    lastScroll = currentScroll;
   }, { passive: true });
 
   function openMenu() {
