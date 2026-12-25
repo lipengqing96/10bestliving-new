@@ -7,8 +7,14 @@ const catEN = { Kitchen:"Home & Kitchen", "Home & Kitchen":"Home & Kitchen", Fit
 const reviews = Object.entries(postFiles).map(([p, mod]) => {
   const d = mod.default;
   const rawCat = d.category;
-  return { slug: p.split("/").pop().replace(".json", ""), title: d.title, titleZh: d.title_zh || d.title, categoryZh: catZH[rawCat] || rawCat, categoryEn: catEN[rawCat] || rawCat, date: d.date, readTime: d.readTime, featuredImg: d.featuredImg };
-}).sort((a, b) => b.date.localeCompare(a.date));
+  return { slug: p.split("/").pop().replace(".json", ""), title: d.title, titleZh: d.title_zh || d.title, categoryZh: catZH[rawCat] || rawCat, categoryEn: catEN[rawCat] || rawCat, date: d.date, readTime: d.readTime, featuredImg: d.featuredImg, timestamp: d.timestamp };
+});
+reviews.sort((a, b) => {
+  const ta = a.timestamp, tb = b.timestamp;
+  if (ta && tb) return tb.localeCompare(ta);
+  if (ta) return -1; if (tb) return 1;
+  return b.date.localeCompare(a.date);
+});
 
 const description = "專業評測與排名，涵蓋廚房用品到健身裝備，為講究品味的您推薦最佳選擇。";
 ---
