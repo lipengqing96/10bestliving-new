@@ -55,30 +55,9 @@
     });
 
     document.querySelectorAll("[data-lang-content]").forEach(function(el) {
-      if(el.dataset.langContent===lang){el.classList.remove("hidden")}else{el.classList.add("hidden")}
+      const match=el.dataset.langContent===lang; if(match){el.classList.remove("hidden");el.removeAttribute("style");}else{el.classList.add("hidden");el.style.display="none";}
     });
-  }
-
-  async function init() {
-    for (const lang of ['zh-TW', 'en']) {
-      try {
-        const res = await fetch('/js/lang/' + lang + '.json');
-        if (res.ok) dict[lang] = await res.json();
-      } catch(e) {}
-    }
-    // Apply AFTER all dictionaries are loaded
-    const targetLang = getLang();
-    if (dict[targetLang]) applyLang(targetLang);
-    else applyLang('zh-TW');
-
-    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
-      btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang')));
-    });
-  }
-
-  if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', init);
     } else {
       init();
     }
