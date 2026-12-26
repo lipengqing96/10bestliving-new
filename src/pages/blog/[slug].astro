@@ -15,6 +15,15 @@ for (const [p, mod] of Object.entries(postFiles)) {
 const post = posts[slug];
 if (!post) Astro.redirect('/404');
 
+  // Minimal inline markdown: **bold**, [text](url)
+  function md(text) {
+    let out = String(text)
+      .replace(/\[([^\]]+)\]\((https?:[^\)\s]+)\)/g, '<a class="text-gold underline hover:no-underline" target="_blank" rel="noopener" href="$2">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*]+)\*(?=\s|$|[.,;:!?])/g, "$1<em>$2</em>");
+    return out;
+  }
+
 const catZH = {
   Kitchen:'居家與廚房', 'Home & Kitchen':'居家與廚房',
   Fitness:'健身與健康', Health:'健身與健康', 'Fitness & Health':'健身與健康',
@@ -86,11 +95,12 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
             if (line.startsWith('| ') && line.includes('|--')) return null;
             if (line.startsWith('| ')) {
               const cells = line.split('|').filter(Boolean).map(c => c.trim());
-              return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2">{cell}</div>)}</div>;
+                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" dangerouslySetInnerHTML={{__html: md(cell)}}></div>)}</div>;
             }
-            if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc">{line.slice(2)}</li>;
+              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></blockquote>;
+              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></li>;
             if (line.trim() === '') return <br key={i} />;
-            return <p key={i} class="my-3 leading-relaxed">{line}</p>;
+              return <p key={i} class="my-3 leading-relaxed" dangerouslySetInnerHTML={{__html: md(line)}}></p>;
           });
         })()}
       </div>
@@ -113,11 +123,12 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
             if (line.startsWith('| ') && line.includes('|--')) return null;
             if (line.startsWith('| ')) {
               const cells = line.split('|').filter(Boolean).map(c => c.trim());
-              return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2">{cell}</div>)}</div>;
+                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" dangerouslySetInnerHTML={{__html: md(cell)}}></div>)}</div>;
             }
-            if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc">{line.slice(2)}</li>;
+              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></blockquote>;
+              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></li>;
             if (line.trim() === '') return <br key={i} />;
-            return <p key={i} class="my-3 leading-relaxed">{line}</p>;
+              return <p key={i} class="my-3 leading-relaxed" dangerouslySetInnerHTML={{__html: md(line)}}></p>;
           });
         })()}
       </div>
