@@ -31,6 +31,7 @@
       newsletter_placeholder: '您的電子郵件', newsletter_btn: '訂閱',
       newsletter_tagline: '精選內容，免費訂閱', newsletter_privacy: '我們尊重您的隱私，隨時可取消訂閱。',
       trust_products: '值得信賴的產品', fair_ranking: '公正排行',
+      back_to_reviews: '返回評測文章', btn_top: '回到頂端', cookie_text: '我們使用 Cookie 來提升您的體驗並分析網站流量。繼續瀏覽即表示您同意我們的', cookie_privacy: '隱私權政策', cookie_accept: '同意',
     },
     'en': {
       nav_home: 'Home', nav_blog: 'Reviews', nav_about: 'About Us', nav_contact: 'Contact',
@@ -58,6 +59,7 @@
       newsletter_placeholder: 'Your email address', newsletter_btn: 'Subscribe',
       newsletter_tagline: 'Curated content, free subscription', newsletter_privacy: "We respect your privacy — unsubscribe anytime.",
       trust_products: 'Trusted Products', fair_ranking: 'Fair Rankings',
+      back_to_reviews: 'Back to Reviews', btn_top: 'Back to Top', cookie_text: 'We use cookies to enhance your experience and analyze site traffic. By continuing to browse, you agree to our ', cookie_privacy: 'Privacy Policy', cookie_accept: 'Accept',
     },
   };
   let dict = DICT;
@@ -90,6 +92,16 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
       const key = el.getAttribute('data-i18n-placeholder');
       if (key && d[key] !== undefined) el.placeholder = d[key];
+    });
+
+    document.querySelectorAll('[data-i18n-title]').forEach(el => {
+      const key = el.getAttribute('data-i18n-title');
+      if (key && d[key] !== undefined) el.title = d[key];
+    });
+
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+      const key = el.getAttribute('data-i18n-label');
+      if (key && d[key] !== undefined) el.setAttribute('aria-label', d[key]);
     });
 
     document.querySelectorAll('[data-i18n-feat]').forEach(el => {

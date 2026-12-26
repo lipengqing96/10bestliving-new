@@ -59,7 +59,7 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
 <BaseLayout title={titleZh + ' | 10Best Living'} description={description} path={Astro.url.pathname}>
   <div class="bg-white text-dark min-h-screen pt-24 pb-16">
     <div class="max-w-4xl mx-auto px-6 lg:px-8">
-      <a href="/blog" class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-8">&#8592; Back to Reviews</a>
+      <a href="/blog" data-i18n="back_to_reviews" class="inline-flex items-center gap-2 text-sm text-text-muted hover:text-gold transition-colors mb-8">&#8592; Back to Reviews</a>
       
       {post.featuredImg && (
         <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden mb-8">
@@ -95,12 +95,12 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
             if (line.startsWith('| ') && line.includes('|--')) return null;
             if (line.startsWith('| ')) {
               const cells = line.split('|').filter(Boolean).map(c => c.trim());
-                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" dangerouslySetInnerHTML={{__html: md(cell)}}></div>)}</div>;
+                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" set:html={md(cell)}></div>)}</div>;
             }
-              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></blockquote>;
-              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></li>;
+              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" set:html={md(line.slice(2))}></blockquote>;
+              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" set:html={md(line.slice(2))}></li>;
             if (line.trim() === '') return <br key={i} />;
-              return <p key={i} class="my-3 leading-relaxed" dangerouslySetInnerHTML={{__html: md(line)}}></p>;
+              return <p key={i} class="my-3 leading-relaxed" set:html={md(line)}></p>;
           });
         })()}
       </div>
@@ -123,19 +123,19 @@ const norm = s => s.replace(/\\n/g, String.fromCharCode(10));
             if (line.startsWith('| ') && line.includes('|--')) return null;
             if (line.startsWith('| ')) {
               const cells = line.split('|').filter(Boolean).map(c => c.trim());
-                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" dangerouslySetInnerHTML={{__html: md(cell)}}></div>)}</div>;
+                return <div key={i} class="grid gap-2 py-2 border-b border-border text-sm" style={{gridTemplateColumns: `repeat(${cells.length}, 1fr)`}}>{cells.map((cell, j) => <div key={j} class="px-2" set:html={md(cell)}></div>)}</div>;
             }
-              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></blockquote>;
-              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" dangerouslySetInnerHTML={{__html: md(line.slice(2))}}></li>;
+              if (line.startsWith('> ')) return <blockquote key={i} class="border-l-4 border-gold pl-4 my-4 text-text-muted" set:html={md(line.slice(2))}></blockquote>;
+              if (line.startsWith('- ')) return <li key={i} class="ml-4 list-disc" set:html={md(line.slice(2))}></li>;
             if (line.trim() === '') return <br key={i} />;
-              return <p key={i} class="my-3 leading-relaxed" dangerouslySetInnerHTML={{__html: md(line)}}></p>;
+              return <p key={i} class="my-3 leading-relaxed" set:html={md(line)}></p>;
           });
         })()}
       </div>
       
       <div class="mt-12 pt-8 border-t border-border flex items-center justify-between">
         <span class="text-sm text-text-muted" data-i18n="share">Share this review:</span>
-        <button id="backToTop" class="gold-btn px-4 py-2 text-sm hidden" aria-label="Back to top">&#8593; Back to top</button>
+        <button id="backToTop" data-i18n="btn_top" data-i18n-label="btn_top" title="Back to top" class="gold-btn px-4 py-2 text-sm hidden" aria-label="Back to top">&#8593; Back to top</button>
       </div>
     </div>
   </div>
